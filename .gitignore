@@ -1,0 +1,13 @@
+.vs/
+*.user
+*.suo
+*.bin
+*.cache
+*.vsidx
+
+[Dd]ebug/
+[Rr]elease/
+[Bb]in/
+[Oo]bj/
+
+*.zip
