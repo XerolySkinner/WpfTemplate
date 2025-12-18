@@ -1,7 +1,8 @@
 {
   "profiles": {
     "WpfTemplate": {
-      "commandName": "Project"
+      "commandName": "Project",
+      "commandLineArgs": "\r\n"
     }
   }
 }

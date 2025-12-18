@@ -7,13 +7,12 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <ApplicationIcon>zundamon_64x64.ico</ApplicationIcon>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-  </PropertyGroup>
 
-  <ItemGroup>
-    <None Remove="doro.jpg" />
-    <None Remove="眼睛.png" />
-  </ItemGroup>
+    <BuildYear>$([System.DateTime]::Now.ToString("yy"))</BuildYear>
+    <BuildDate>$([System.DateTime]::Now.ToString("MMdd"))</BuildDate>
+    <BuildTime>$([System.DateTime]::Now.ToString("HHmm"))</BuildTime>
+    <AssemblyVersion>1.$(BuildYear).$(BuildDate).$(BuildTime)</AssemblyVersion>
+  </PropertyGroup>
 
   <ItemGroup>
     <Content Include="zundamon_64x64.ico">
@@ -25,6 +24,7 @@
     <PackageReference Include="Autoupdater.NET.Official" Version="1.9.2" />
     <PackageReference Include="Microsoft-WindowsAPICodePack-Shell" Version="1.1.5" />
     <PackageReference Include="NPOI" Version="2.7.5" />
+    <PackageReference Include="System.CommandLine" Version="2.0.0" />
     <PackageReference Include="WindowsAPICodePack-Core" Version="1.1.2" />
   </ItemGroup>
 
