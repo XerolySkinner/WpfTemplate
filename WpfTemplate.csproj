@@ -14,6 +14,23 @@
     <AssemblyVersion>1.$(BuildYear).$(BuildDate).$(BuildTime)</AssemblyVersion>
   </PropertyGroup>
 
+<Target Name="CreateVersionFile" AfterTargets="Build;Publish">
+  <PropertyGroup>
+    <!-- 判断是发布还是构建 -->
+    <_OutputPath Condition="'$(PublishDir)' != ''">$(PublishDir)</_OutputPath>
+    <_OutputPath Condition="'$(PublishDir)' == ''">$(OutputPath)</_OutputPath>
+    <VersionFilePath>$(_OutputPath)version</VersionFilePath>
+  </PropertyGroup>
+  
+  <WriteLinesToFile
+    File="$(VersionFilePath)"
+    Lines="$(AssemblyVersion)"
+    Overwrite="true"
+    Encoding="UTF-8" />
+    
+  <Message Text="已生成版本文件: $(VersionFilePath)" Importance="high" />
+</Target>
+
   <ItemGroup>
     <Content Include="zundamon_64x64.ico">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

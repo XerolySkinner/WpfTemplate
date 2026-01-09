@@ -15,7 +15,6 @@ namespace WpfTemplate
     public static class Apptools
     {
         public const string ProjectName = "$projectname$";
-        public const string ShelterServer = "lan.xerolyshelter.top";
         public const string apiShelterServer = "http://api.xerolyshelter.top:5000";
 
         public static async void spyinfo(object infomation)

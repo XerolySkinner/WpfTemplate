@@ -31,7 +31,7 @@ namespace WpfTemplate
         public MainWindow(StartupEventArgs e)
         {
             //  初始化
-            AutoUpdater.Start($"http://{ShelterServer}:7000/{ProjectName}_App/autoupdater.xml");                //  更新
+            AutoUpdater.Start($"{apiShelterServer}/Spyeye/autoupdate/{ProjectName}");                //  更新
             InitializeComponent();                                                                              //  初始化组件
             var version = Assembly.GetExecutingAssembly().GetName().Version;                                    //  获取版本信息
             this.Title = $"{Title} v{version?.Major}.{version?.Minor}.{version?.Build}.{version?.Revision}";    //  设置窗口标题
